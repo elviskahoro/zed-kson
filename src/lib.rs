@@ -82,14 +82,18 @@ impl zed::Extension for KsonExtension {
 
     fn language_server_workspace_configuration(
         &mut self,
-        _id: &LanguageServerId,
+        id: &LanguageServerId,
         worktree: &zed::Worktree,
     ) -> Result<Option<serde_json::Value>> {
         let lsp = LspSettings::for_worktree(SERVER_ID, worktree)?;
+        let settings = match config::style_for_server(id.as_ref()) {
+            Some(style) => Some(config::with_formatting_style(lsp.settings, style)),
+            None => lsp.settings,
+        };
         let section = config::section_name(&config::initialization_options(
             lsp.initialization_options,
         ));
-        Ok(Some(config::workspace_configuration(&section, lsp.settings)))
+        Ok(Some(config::workspace_configuration(&section, settings)))
     }
 }
 

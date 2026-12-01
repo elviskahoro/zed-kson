@@ -6,7 +6,7 @@ authors = ["Elvis Kahoro <elvis@elvis.ai>"]
 description = "KSON language support: language server integration and editing configuration."
 repository = "https://github.com/elviskahoro/zed-kson"
 
-languages = ["languages/kson"]
+languages = ["languages/kson", "languages/kson-delimited", "languages/kson-compact", "languages/kson-classic"]
 snippets = ["./snippets/kson.json"]
 
 [grammars.kson]
@@ -21,6 +21,22 @@ path = "tree-sitter-kson"
 [language_servers.kson-language-server]
 name = "KSON Language Server"
 languages = ["KSON"]
+language_ids = { "KSON" = "kson" }
+
+[language_servers.kson-delimited-language-server]
+name = "KSON Delimited Language Server"
+languages = ["KSON Delimited"]
+language_ids = { "KSON Delimited" = "kson" }
+
+[language_servers.kson-compact-language-server]
+name = "KSON Compact Language Server"
+languages = ["KSON Compact"]
+language_ids = { "KSON Compact" = "kson" }
+
+[language_servers.kson-classic-language-server]
+name = "KSON Classic Language Server"
+languages = ["KSON Classic"]
+language_ids = { "KSON Classic" = "kson" }
 
 # The adapter runs `<node> --version` to gate on Node.js 24+ before
 # launching the server (src/node.rs). Zed only allows process::Command
