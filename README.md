@@ -121,6 +121,21 @@ exit; results in `docs/launch-matrix.md`).
 | `lsp.kson-language-server.initialization_options` | Merged (deep, key-by-key) over the defaults `{ "distributionId": "kson", "enableBundledSchemas": true, "bundledSchemas": [], "bundledMetaSchemas": […draft-07 metaschema, shipped in `schemas/`] }`; your keys win, unset keys keep defaults (arrays replace, not merge). |
 | `lsp.kson-language-server.settings` | Passed to the server under its workspace-configuration section, which is the effective `distributionId` (`"kson"` unless you override it in `initialization_options`), e.g. `{ "format": { "formattingStyle": "delimited" } }` for delimited output. |
 
+### Switching the format style
+
+The extension ships four tasks, one per style (`plain`, `delimited`,
+`compact`, `classic`). Run `task: spawn` from the command palette and pick
+`KSON: format style <name>`. Each task sets
+`lsp.kson-language-server.settings.format.formattingStyle` in the
+worktree's `.zed/settings.json` (created if missing). Zed reloads settings
+live and notifies the running server, so the next format uses the new
+style without a restart.
+
+Requirements: `jq` on `PATH`, and a `.zed/settings.json` without comments
+(`jq` cannot parse JSONC; the task leaves the file untouched on failure).
+Zed extensions cannot add command palette actions, so tasks are the
+closest equivalent.
+
 ## Feature coverage
 
 Everything below is verified either by the automated checks

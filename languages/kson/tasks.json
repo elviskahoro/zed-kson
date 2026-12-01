@@ -1,0 +1,50 @@
+[
+  {
+    "label": "KSON: format style plain",
+    "command": "sh",
+    "args": [
+      "-c",
+      "mkdir -p \"$ZED_WORKTREE_ROOT/.zed\"; [ -f \"$ZED_WORKTREE_ROOT/.zed/settings.json\" ] || echo \"{}\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json\"; jq '.lsp[\"kson-language-server\"].settings.format.formattingStyle = \"plain\"' \"$ZED_WORKTREE_ROOT/.zed/settings.json\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" && mv -f \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" \"$ZED_WORKTREE_ROOT/.zed/settings.json\""
+    ],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "KSON: format style delimited",
+    "command": "sh",
+    "args": [
+      "-c",
+      "mkdir -p \"$ZED_WORKTREE_ROOT/.zed\"; [ -f \"$ZED_WORKTREE_ROOT/.zed/settings.json\" ] || echo \"{}\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json\"; jq '.lsp[\"kson-language-server\"].settings.format.formattingStyle = \"delimited\"' \"$ZED_WORKTREE_ROOT/.zed/settings.json\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" && mv -f \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" \"$ZED_WORKTREE_ROOT/.zed/settings.json\""
+    ],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "KSON: format style compact",
+    "command": "sh",
+    "args": [
+      "-c",
+      "mkdir -p \"$ZED_WORKTREE_ROOT/.zed\"; [ -f \"$ZED_WORKTREE_ROOT/.zed/settings.json\" ] || echo \"{}\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json\"; jq '.lsp[\"kson-language-server\"].settings.format.formattingStyle = \"compact\"' \"$ZED_WORKTREE_ROOT/.zed/settings.json\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" && mv -f \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" \"$ZED_WORKTREE_ROOT/.zed/settings.json\""
+    ],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "KSON: format style classic",
+    "command": "sh",
+    "args": [
+      "-c",
+      "mkdir -p \"$ZED_WORKTREE_ROOT/.zed\"; [ -f \"$ZED_WORKTREE_ROOT/.zed/settings.json\" ] || echo \"{}\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json\"; jq '.lsp[\"kson-language-server\"].settings.format.formattingStyle = \"classic\"' \"$ZED_WORKTREE_ROOT/.zed/settings.json\" > \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" && mv -f \"$ZED_WORKTREE_ROOT/.zed/settings.json.tmp\" \"$ZED_WORKTREE_ROOT/.zed/settings.json\""
+    ],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "on_success"
+  }
+]
