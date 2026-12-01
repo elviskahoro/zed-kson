@@ -54,7 +54,7 @@ submission; everything else is resolved in this repository.
 | #35 Platform smoke tests | Done (macOS arm64) | Full interactive pass recorded in `docs/dev-install-smoke-test.md`; no interactive Linux pass yet |
 | #36 README | Done | `README.md` |
 | #37 License and publication prerequisites | Done | `docs/zed-publication-guide.md` checklist; Apache-2.0 here and upstream |
-| #38 Submit to zed-industries/extensions | **Open** | After #35 passes |
+| #38 Submit to zed-industries/extensions | **Submitted, awaiting review** | [zed-industries/extensions#8358](https://github.com/zed-industries/extensions/pull/8358) opened 2026-11-16; update procedure in `docs/zed-publication-guide.md` |
 
 #40 (the original starter prompt) is superseded by this work.
 
