@@ -1,4 +1,4 @@
-name = "KSON"
+name = "KSON (Plain)"
 grammar = "kson"
 path_suffixes = ["kson"]
 line_comments = ["# "]

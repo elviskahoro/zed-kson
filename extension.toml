@@ -19,9 +19,9 @@ rev = "953c3159037e82fc21986c88eeb3d05e3ef13e43"
 path = "tree-sitter-kson"
 
 [language_servers.kson-language-server]
-name = "KSON Language Server"
-languages = ["KSON"]
-language_ids = { "KSON" = "kson" }
+name = "KSON (Plain) Language Server"
+languages = ["KSON (Plain)"]
+language_ids = { "KSON (Plain)" = "kson" }
 
 [language_servers.kson-delimited-language-server]
 name = "KSON Delimited Language Server"
@@ -34,9 +34,9 @@ languages = ["KSON Compact"]
 language_ids = { "KSON Compact" = "kson" }
 
 [language_servers.kson-classic-language-server]
-name = "KSON Classic Language Server"
-languages = ["KSON Classic"]
-language_ids = { "KSON Classic" = "kson" }
+name = "KSON (JSON) Language Server"
+languages = ["KSON (JSON)"]
+language_ids = { "KSON (JSON)" = "kson" }
 
 # The adapter runs `<node> --version` to gate on Node.js 24+ before
 # launching the server (src/node.rs). Zed only allows process::Command

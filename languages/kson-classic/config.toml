@@ -1,4 +1,4 @@
-name = "KSON Classic"
+name = "KSON (JSON)"
 grammar = "kson"
 line_comments = ["# "]
 word_characters = ["-"]
