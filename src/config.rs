@@ -107,9 +107,47 @@ pub fn workspace_configuration(section: &str, settings: Option<Value>) -> Value 
     Value::Object(wrapped)
 }
 
+/// Formatting style pinned by a per-format server id, if any. The base
+/// `kson-language-server` returns `None` and keeps the user's setting.
+pub fn style_for_server(id: &str) -> Option<&'static str> {
+    match id {
+        "kson-delimited-language-server" => Some("delimited"),
+        "kson-compact-language-server" => Some("compact"),
+        "kson-classic-language-server" => Some("classic"),
+        _ => None,
+    }
+}
+
+/// Force `format.formattingStyle` in `settings` to `style`.
+pub fn with_formatting_style(settings: Option<Value>, style: &str) -> Value {
+    let mut root = match settings {
+        Some(Value::Object(m)) => m,
+        _ => Default::default(),
+    };
+    let mut format = match root.remove("format") {
+        Some(Value::Object(m)) => m,
+        _ => Default::default(),
+    };
+    format.insert("formattingStyle".into(), Value::String(style.into()));
+    root.insert("format".into(), Value::Object(format));
+    Value::Object(root)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn per_format_servers_pin_the_style() {
+        assert_eq!(style_for_server("kson-compact-language-server"), Some("compact"));
+        assert_eq!(style_for_server("kson-language-server"), None);
+        let v = with_formatting_style(
+            Some(json!({"format": {"x": 1, "formattingStyle": "plain"}})),
+            "classic",
+        );
+        assert_eq!(v["format"]["formattingStyle"], "classic");
+        assert_eq!(v["format"]["x"], 1);
+    }
 
     #[test]
     fn no_user_options_yields_the_defaults() {
